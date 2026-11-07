@@ -30,6 +30,7 @@
   with_items:
     - podman
     - podman-docker
+    - qemu-system-x86-64
   package:
     name: "{{ item }}"
     state: latest

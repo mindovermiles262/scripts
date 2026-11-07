@@ -108,6 +108,7 @@ alias \:q="_exit_with_logging"
 alias c="cd .."
 alias what="echo $?"
 alias sv="source venv/bin/activate"
+alias sb="source ~/.bash_profile"
 # alias sv="sed -i '' -E 's/("[a-zA-Z0-9]+") /(*) /' venv/bin/activate && source venv/bin/activate"
 
 export OLLAMA_HOST=192.168.29.42:11434

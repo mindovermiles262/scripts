@@ -18,12 +18,18 @@ xkb_symbols "pc105" {
 
     key <LFSH> {[  Shift_L    ]};
     key <RTSH> {[  Shift_R    ]};
+    // LCTL <--> ALTL
     // key <LCTL> {[  Control_L  ]};
-    key <LCTL> {[  Alt_L,  Meta_L  ]};
-    key <RCTL> {[  Control_R  ]};
     // key <LALT> {[  Alt_L,  Meta_L  ]};
+    key <LCTL> {[  Alt_L,  Meta_L  ]};
     key <LALT> {[  Control_L  ]};
-    key <RALT> {[  Alt_R,  Meta_R  ]};
+
+    // RCTL <--> RALT
+    // key <RCTL> {[  Control_R  ]};
+    // key <RALT> {[  Alt_R,  Meta_R  ]};
+    key <RCTL> {[  Alt_R,  Meta_R  ]};
+    key <RALT> {[  Control_R  ]};
+
     key <LWIN> {[  Super_L    ]};
     key <RWIN> {[  Super_R    ]};
 
