@@ -1,0 +1,154 @@
+{
+	"name": "workbench-tint",
+	"displayName": "Workbench Tint",
+	"description": "Color your VS Code workspace (title bar, activity bar, status bar, window border) so you can tell windows apart at a glance. A modern, minimal successor to Peacock.",
+	"version": "0.1.0",
+	"publisher": "your-publisher-id",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.85.0"
+	},
+	"categories": [
+		"Other",
+		"Themes"
+	],
+	"keywords": [
+		"color",
+		"peacock",
+		"workspace",
+		"title bar",
+		"identify windows"
+	],
+	"main": "./out/extension.js",
+	"activationEvents": [],
+	"contributes": {
+		"commands": [
+			{
+				"command": "workbenchTint.enterColor",
+				"title": "Tint: Enter a Color"
+			},
+			{
+				"command": "workbenchTint.pickFavorite",
+				"title": "Tint: Pick a Favorite Color"
+			},
+			{
+				"command": "workbenchTint.randomColor",
+				"title": "Tint: Random Color"
+			},
+			{
+				"command": "workbenchTint.lighten",
+				"title": "Tint: Lighten Current Color"
+			},
+			{
+				"command": "workbenchTint.darken",
+				"title": "Tint: Darken Current Color"
+			},
+			{
+				"command": "workbenchTint.saveAsFavorite",
+				"title": "Tint: Save Current Color as Favorite"
+			},
+			{
+				"command": "workbenchTint.reset",
+				"title": "Tint: Reset Workspace Colors"
+			}
+		],
+		"configuration": {
+			"title": "Workbench Tint",
+			"properties": {
+				"workbenchTint.affectedElements": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"enum": [
+							"titleBar",
+							"activityBar",
+							"statusBar",
+							"windowBorder"
+						]
+					},
+					"default": [
+						"titleBar",
+						"activityBar",
+						"statusBar"
+					],
+					"description": "Which parts of the workbench get tinted."
+				},
+				"workbenchTint.favorites": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"name",
+							"value"
+						],
+						"properties": {
+							"name": {
+								"type": "string"
+							},
+							"value": {
+								"type": "string",
+								"pattern": "^#([0-9a-fA-F]{6})$"
+							}
+						}
+					},
+					"default": [
+						{
+							"name": "Angular Red",
+							"value": "#dd0531"
+						},
+						{
+							"name": "Azure Blue",
+							"value": "#007fff"
+						},
+						{
+							"name": "JavaScript Yellow",
+							"value": "#f9e64f"
+						},
+						{
+							"name": "Mandalorian Blue",
+							"value": "#1857a4"
+						},
+						{
+							"name": "Node Green",
+							"value": "#215732"
+						},
+						{
+							"name": "React Blue",
+							"value": "#61dafb"
+						},
+						{
+							"name": "Svelte Orange",
+							"value": "#ff3d00"
+						},
+						{
+							"name": "Vue Green",
+							"value": "#42b883"
+						}
+					],
+					"description": "Named colors offered by the 'Pick a Favorite Color' command."
+				},
+				"workbenchTint.currentColor": {
+					"type": "string",
+					"default": "",
+					"description": "The color currently applied to this workspace (managed by the extension; scope is per-workspace).",
+					"scope": "resource"
+				}
+			}
+		}
+	},
+	"scripts": {
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"vscode:prepublish": "npm run compile"
+	},
+	"devDependencies": {
+		"@types/node": "^20.0.0",
+		"@types/vscode": "^1.85.0",
+		"typescript": "^5.4.0"
+	},
+	"__metadata": {
+		"installedTimestamp": 1783618353419,
+		"targetPlatform": "undefined",
+		"size": 19376
+	}
+}
