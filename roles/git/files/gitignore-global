@@ -3,5 +3,6 @@
 out.plan
 .claude/*
 
+.terraform.lock.hcl
 
 **/.claude/settings.local.json

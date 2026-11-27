@@ -78,14 +78,15 @@ fi
 alias gss="git status"
 alias gaa="git add ."
 alias gcc="git commit -sm $@"
-alias gp="git push origin HEAD"
+alias gpull="git push origin HEAD"
 alias gb="git branch"
 alias gf="git fetch --all"
 alias gw="git worktree $@"
 
 # Program Aliases
-alias tf="terraform $@"
-alias tplan="terraform plan -out out.plan $@"
+alias tf="tofu $@"
+alias tplan="tofu plan -out out.plan $@"
+alias tfplan="terraform plan -out out.plan $@"
 alias dc="docker compose $@"
 alias pc="podman compose $@"
 alias pu="podman compose up $@"
@@ -99,7 +100,12 @@ alias kuse="kubectl config use-context $1"
 alias ks="kubectl $@"
 export KUBE_EDITOR=vim
 alias kn="kubens $@"
+alias kns="kubens $@"
 alias p="pnpm $@"
+
+ttctl() {
+  tctl $@ --format=text
+}
 
 # Helpful Aliases
 alias cip="curl https://andrewduss.com/ip"
@@ -108,6 +114,11 @@ alias \:q="_exit_with_logging"
 alias c="cd .."
 alias what="echo $?"
 alias sv="source venv/bin/activate"
+alias sz="source $HOME/.zshrc"
+
+export GOPATH="$HOME/code/go"
+export AWS_PAGER=""
+export PCT_TFPATH=tofu
 alias sb="source ~/.bash_profile"
 # alias sv="sed -i '' -E 's/("[a-zA-Z0-9]+") /(*) /' venv/bin/activate && source venv/bin/activate"
 
@@ -219,6 +230,14 @@ gchore() {
     git add . && git commit -sm "chore: $1"
 }
 
+lg() {
+    ls -l . | grep -i $1
+}
+
+lag() {
+    ls -la . | grep -i $1
+}
+
 # Returns current K8S context
 function k8s_current_context() {
   if [ -f "$HOME/.kube/config" ]; then
@@ -281,10 +300,21 @@ if [ -d "/usr/local/opt/mysql-client" ]; then
   export PATH="/usr/local/opt/mysql-client/bin:$PATH"
 fi
 
+<<<<<<< HEAD
+if [ -d "$HOME/.docker" ]; then
+  # Disable annoying messages when running `exec -i` commands
+  export DOCKER_CLI_HINTS=false
+  # Add Docker completion to bash
+  if [ -f "$HOME/.docker/init-bash.sh" ]; then
+    source "$HOME/.docker/init-bash.sh"
+  fi
+fi
+=======
 # Add Docker completion to bash
 # if [ -f "$HOME/.docker/init-bash.sh" ]; then
 #   source "$HOME/.docker/init-bash.sh"
 # fi
+>>>>>>> 372fc7b99a26d98be26eb467ebd521de9aa5b2d1
 
 # Add timer to bash
 if [ -f "~/Documents/bash-command-timer/bash_command_timer.sh" ]; then
@@ -318,6 +348,14 @@ if [ -d "$HOME/.local/bin" ]; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
+<<<<<<< HEAD
+# If podman machine is running, use it
+if podman machine inspect --format '{{.State}}' 2>/dev/null | grep -q "running"; then
+  export DOCKER_HOST="unix://$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')"
+fi
+
+#Ctrl-D does not exit terminal
+=======
 # Podman Docker Compatibility
 if [ -f "/run/user/1000/podman/podman.sock" ]; then
   export DOCKER_HOST="unix:///run/user/1000/podman/podman.sock"
@@ -333,4 +371,5 @@ fi
 
 
 # Ctrl-D does not exit terminal
+>>>>>>> 372fc7b99a26d98be26eb467ebd521de9aa5b2d1
 set -o ignoreeof  # Same as setting IGNOREEOF=10

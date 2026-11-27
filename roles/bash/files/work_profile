@@ -2,7 +2,10 @@ alias lr="cd ~/ledgerrun && ls -lGh"
 alias lrf="cd ~/ledgerrun/frontend"
 alias lrb="cd ~/ledgerrun/backend && ls -lGh"
 alias lri="cd ~/ledgerrun/infrastructure-ledgerrun && ls -lGh"
+alias lrv="cd ~/ledgerrun/infrastructure-vendor && ls -lGh"
 alias lrm="cd ~/ledgerrun/terraform-modules"
+alias ts="tsh ssh $@"
+alias tl="tsh ls $@"
 
 _tmux_session() {
   local SESSION=$1
@@ -38,3 +41,7 @@ taf() {
 tab() {
   _tmux_session "tab" "$HOME/ledgerrun/backend" "Ledger Run Backend"
 }
+
+export TELEPORT_PROXY="ledgerrun.teleport.sh:443"
+export TELEPORT_USER="andrew.duss@ledgerrun.com"
+export LRAPP_ENV=qa2_local
