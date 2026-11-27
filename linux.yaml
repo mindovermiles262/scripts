@@ -20,17 +20,17 @@
     #   - "kubectx"
     #   - "vault"
   roles:
-    - apt
+    # - apt
     # - asdf
-    - bash
-    - battery
+    # - bash
+    # - battery
     # - docker
     - keyboard
-    - flameshot
-    - git
-    - mise
-    - podman
+    # - flameshot
+    # - git
+    # - mise
+    # - podman
     # - redshift
-    - syncthing
-    - tmux 
-    - vim
+    # - syncthing
+    # - tmux 
+    # - vim
