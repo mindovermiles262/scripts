@@ -29,10 +29,7 @@ Note: `windowBorder` requires the custom title bar (`"window.titleBarStyle": "cu
 
 ## Development
 
-```bash
-npm install
-npm run compile   # or: npm run watch
-```
+Plain JavaScript, no build step. Source lives in `src/` (`extension.js` is the entry point).
 
 Open the folder in VS Code and press **F5** to launch an Extension Development Host with the extension loaded.
 
@@ -40,7 +37,7 @@ Open the folder in VS Code and press **F5** to launch an Extension Development H
 
 ```bash
 npm install -g @vscode/vsce
-vsce package          # produces workbench-tint-0.1.0.vsix
+vsce package --no-dependencies   # or: npm run package; produces workbench-tint-0.1.0.vsix
 code --install-extension workbench-tint-0.1.0.vsix   # install locally
 ```
 

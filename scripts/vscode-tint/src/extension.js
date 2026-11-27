@@ -177,4 +177,3 @@ function activate(context) {
 function deactivate() {
     // nothing to clean up
 }
-//# sourceMappingURL=extension.js.map

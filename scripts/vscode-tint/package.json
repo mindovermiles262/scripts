@@ -3,7 +3,7 @@
 	"displayName": "Workbench Tint",
 	"description": "Color your VS Code workspace (title bar, activity bar, status bar, window border) so you can tell windows apart at a glance. A modern, minimal successor to Peacock.",
 	"version": "0.1.0",
-	"publisher": "your-publisher-id",
+	"publisher": "andrewduss",
 	"license": "MIT",
 	"engines": {
 		"vscode": "^1.85.0"
@@ -19,7 +19,7 @@
 		"title bar",
 		"identify windows"
 	],
-	"main": "./out/extension.js",
+	"main": "./src/extension.js",
 	"activationEvents": [],
 	"contributes": {
 		"commands": [
@@ -137,18 +137,10 @@
 		}
 	},
 	"scripts": {
-		"compile": "tsc -p ./",
-		"watch": "tsc -watch -p ./",
-		"vscode:prepublish": "npm run compile"
+		"package": "vsce package --no-dependencies"
 	},
 	"devDependencies": {
 		"@types/node": "^20.0.0",
-		"@types/vscode": "^1.85.0",
-		"typescript": "^5.4.0"
-	},
-	"__metadata": {
-		"installedTimestamp": 1783618353419,
-		"targetPlatform": "undefined",
-		"size": 19376
+		"@types/vscode": "^1.85.0"
 	}
 }

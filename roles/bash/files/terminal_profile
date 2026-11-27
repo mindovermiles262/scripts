@@ -300,7 +300,6 @@ if [ -d "/usr/local/opt/mysql-client" ]; then
   export PATH="/usr/local/opt/mysql-client/bin:$PATH"
 fi
 
-<<<<<<< HEAD
 if [ -d "$HOME/.docker" ]; then
   # Disable annoying messages when running `exec -i` commands
   export DOCKER_CLI_HINTS=false
@@ -309,12 +308,11 @@ if [ -d "$HOME/.docker" ]; then
     source "$HOME/.docker/init-bash.sh"
   fi
 fi
-=======
+
 # Add Docker completion to bash
 # if [ -f "$HOME/.docker/init-bash.sh" ]; then
 #   source "$HOME/.docker/init-bash.sh"
 # fi
->>>>>>> 372fc7b99a26d98be26eb467ebd521de9aa5b2d1
 
 # Add timer to bash
 if [ -f "~/Documents/bash-command-timer/bash_command_timer.sh" ]; then
@@ -348,14 +346,11 @@ if [ -d "$HOME/.local/bin" ]; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
-<<<<<<< HEAD
 # If podman machine is running, use it
 if podman machine inspect --format '{{.State}}' 2>/dev/null | grep -q "running"; then
   export DOCKER_HOST="unix://$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')"
 fi
 
-#Ctrl-D does not exit terminal
-=======
 # Podman Docker Compatibility
 if [ -f "/run/user/1000/podman/podman.sock" ]; then
   export DOCKER_HOST="unix:///run/user/1000/podman/podman.sock"
@@ -371,5 +366,4 @@ fi
 
 
 # Ctrl-D does not exit terminal
->>>>>>> 372fc7b99a26d98be26eb467ebd521de9aa5b2d1
 set -o ignoreeof  # Same as setting IGNOREEOF=10
