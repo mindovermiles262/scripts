@@ -1,5 +1,13 @@
-# REQUIRES reattach-to-user-namespace
-# $ brew install reattach-to-user-namespace
+#
+# MacOS Specific tmux configurations
+#   REQUIRES reattach-to-user-namespace
+#   $ brew install reattach-to-user-namespace
+#
+# iTerm2:
+#   Move panes using C-S-Arrow:
+#     * Settings > Profile > Keys > [x] Report keys using CSI u
+#     * Settings > Keys > System > [ ] Respect Shortcuts from System Settings
+#
 
 # Setup 'v' to begin selection as in Vim
 bind-key -T copy-mode-vi v send-keys -X begin-selection
